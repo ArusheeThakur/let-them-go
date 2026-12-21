@@ -1,0 +1,28 @@
+# dependencies and builds
+node_modules/
+dist/
+*.tsbuildinfo
+
+# local secrets
+.env
+.env.*
+*.pem
+*.key
+
+# Playwright output
+test-results/
+playwright-report/
+blob-report/
+
+# renders, raw frame sequences, screenshots, review material
+renders/*
+!renders/.gitkeep
+review/
+*.mp4
+*.mov
+frames/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/

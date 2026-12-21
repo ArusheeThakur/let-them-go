@@ -1,0 +1,115 @@
+:root {
+  --ivory: #f6f1e7;
+  --ink: #3b3a36;
+  --letterbox: #1b1a18;
+  /* Local system fonts only: no runtime font downloads. */
+  --font-display: 'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+  --font-ui: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--letterbox);
+}
+
+.app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100dvh;
+}
+
+.viewport {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.stage-frame {
+  position: relative;
+  flex: none;
+  overflow: hidden;
+}
+
+.stage {
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  overflow: hidden;
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.stage-title {
+  position: absolute;
+  top: 120px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 96px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.stage-subtitle {
+  position: absolute;
+  top: 250px;
+  left: 0;
+  width: 100%;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 28px;
+  opacity: 0.55;
+}
+
+.test-element {
+  position: absolute;
+  left: 300px;
+  top: 600px;
+  width: 120px;
+  height: 120px;
+  border-radius: 18px;
+  background: #e7b7a5;
+  will-change: transform;
+}
+
+.dev-controls {
+  flex: none;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: #24221f;
+  color: #eee8dc;
+  font: 13px/1.4 var(--font-ui);
+}
+
+.dev-controls input[type='range'] {
+  flex: 1 1 240px;
+}
+
+.dev-readout {
+  font-variant-numeric: tabular-nums;
+}
+
+/* No CSS animations or transitions anywhere: GSAP's master timeline owns motion. */
