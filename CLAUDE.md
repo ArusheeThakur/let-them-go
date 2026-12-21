@@ -24,8 +24,13 @@ Prioritize visual quality and simplicity over technical complexity (total budget
 Timeline duration must stay exactly 9.5 s even when some labels have no animations yet.
 
 ## Status (2026-12-21)
-- Folder created; nothing scaffolded. No Vite app, no git repo, no GitHub repo yet.
-- Stage 0 (infrastructure + deterministic foundation) is specified below; not started.
+- Stage 0 (infrastructure + deterministic foundation) COMPLETE (commit 9c7be3c): all 23
+  Playwright tests and 15 capture smoke checks pass. Repo: github.com/ArusheeThakur/let-them-go
+  (public); live at https://arusheethakur.github.io/let-them-go/ via GitHub Actions.
+- Accepted, not blockers (do not fix unless asked): dev-mode readout lags one tick after a
+  seek; GitHub Actions Node 20 deprecation warning.
+- Stage 1 (visual asset generation): the user generates assets separately with Nano Banana.
+  Do not begin visual implementation until the user provides the assets.
 - Official GSAP skills plugin (github.com/greensock/gsap-skills) was inspected at commit
   aed9cfd3277740755f6bfc1155c7aa645403b760 and approved. Installed (user scope, v1.0.0)
   at that commit; its 8 skills are discoverable. Inspect again first if its HEAD differs
