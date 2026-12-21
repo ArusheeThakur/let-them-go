@@ -11,7 +11,7 @@ export default defineConfig({
   use: { ...devices['Desktop Chrome'], viewport: { width: 1920, height: 1080 }, deviceScaleFactor: 1 },
   projects: [
     // Production build, served under the same base path as GitHub Pages.
-    { name: 'preview', testMatch: /stage0\.spec\.ts/, use: { baseURL: PREVIEW } },
+    { name: 'preview', testMatch: /(stage0|stage1-assets)\.spec\.ts/, use: { baseURL: PREVIEW } },
     // Dev server: React Strict Mode double-mount is active only here.
     { name: 'dev', testMatch: /remount\.spec\.ts/, use: { baseURL: DEV } },
   ],

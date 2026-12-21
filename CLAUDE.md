@@ -9,6 +9,7 @@ all their tabs; the tabs fold into delicate pastel origami swallows and fly away
 landscape. After a brief moment of peace the user presses Cmd + Shift + T: the flock
 abruptly turns around, rushes back and unfolds into the original tabs.
 Caption: "closed all my tabs. restored previous session."
+A cherry blossom tree stands on the right of the landscape; several swallows briefly perch on it.
 Must be visually beautiful, understandable without sound, and seamlessly loopable.
 Prioritize visual quality and simplicity over technical complexity (total budget 2–3 hours).
 
@@ -23,18 +24,63 @@ Prioritize visual quality and simplicity over technical complexity (total budget
 8.8 restored browser · 9.5 loop end.
 Timeline duration must stay exactly 9.5 s even when some labels have no animations yet.
 
+Updated creative storyboard (Stage 1; labels above unchanged):
+- 1.3–4.5 s: tabs transform into paper swallows and fly away.
+- 4.5–5.5 s: three swallows settle briefly on exposed branches (perches P1–P3 below);
+  the others keep gliding (distant flock in the gap under the canopy).
+- 5.5–6.0 s: restore shortcut (Cmd + Shift + T) appears.
+- 6.0–6.5 s: perched birds take off while the distant flock banks.
+- 6.5–8.8 s: birds return and unfold into the original tabs.
+- Perching is hand-choreographed on the master timeline: no physics, collision detection or
+  procedural landing. If perching proves unconvincing, fall back to the gliding choreography.
+
 ## Status (2026-12-21)
 - Stage 0 (infrastructure + deterministic foundation) COMPLETE (commit 9c7be3c): all 23
   Playwright tests and 15 capture smoke checks pass. Repo: github.com/ArusheeThakur/let-them-go
   (public); live at https://arusheethakur.github.io/let-them-go/ via GitHub Actions.
 - Accepted, not blockers (do not fix unless asked): dev-mode readout lags one tick after a
   seek; GitHub Actions Node 20 deprecation warning.
-- Stage 1 (visual asset generation): the user generates assets separately with Nano Banana.
-  Do not begin visual implementation until the user provides the assets.
+- Stage 1 (asset validation + composition planning) COMPLETE and approved: assets moved in
+  byte-identical (SHA-256 checked), plan in src/animation/layout.ts, 31 Playwright tests pass.
+  Planning artifacts in review/stage-1/ (git-ignored).
+  Approved: 1152×720 browser at (72, 216), minor canopy overlap accepted; perches P1–P3 only
+  (P4 deferred); foreground blossoms stay optional; image optimisation deferred to final polish.
+  Do not implement the final browser or swallow transformation until Stage 2 is requested.
 - Official GSAP skills plugin (github.com/greensock/gsap-skills) was inspected at commit
   aed9cfd3277740755f6bfc1155c7aa645403b760 and approved. Installed (user scope, v1.0.0)
   at that commit; its 8 skills are discoverable. Inspect again first if its HEAD differs
   from that commit.
+
+## Assets (approved; do not regenerate)
+- `public/assets/landscape.jpg`: final environment, 2688×1512 (16:9 exact; logical = px ÷ 1.4).
+  Preserve composition and colour grading. Supplied as Background.jpeg.
+- `public/assets/foreground-blossoms.png`: optional foreground, genuine RGBA alpha, clean (no
+  clean-up applied; original preserved). Use only if it adds depth without crowding the browser
+  or competing with the tree. Supplied as Cherry Blossom.png.
+- `reference/swallow-reference.jpg`: geometry reference only, never deployed. Left = silhouette
+  and proportions, middle = dimensionality and paper shading, right = side profile and posture.
+- The 3.0 MB JPEG and 4.1 MB PNG are masters; web-optimised derivatives deferred to final polish.
+
+## Composition plan (logical 1920×1080; source of truth: src/animation/layout.ts)
+- Light: low golden-hour sun off-frame LEFT (~15°), slight backlit haze; shadows fall
+  right/down-right. Light browser glass, paper highlights and shadows from the left (not upper-right).
+- Far ridges y ≈ 630–690; meadow crest (0,900)→(1920,760); trunk x 1580–1705, y 440–840;
+  canopy x ≈ 860–1920, y 0–640.
+- Browser (approved): 1152×720 at (72, 216), 60% width, 16:10, centre-left. It covers ~8% of the
+  canopy (thin outer sprays only; accepted); trunk, main limbs and perches stay clear.
+- Open sky: departure climb x 0–860, y 0–216; distant gap x 1240–1580, y 560–680 (flock banks
+  here); far-right x 1710–1920, y 480–630.
+- Perches (approved primaries; branch-top contact point, angle clockwise-positive, bird length,
+  all facing left): P1 (1458, 374) +4° 84 px · P2 (1548, 465) −2° 80 px · P3 (1822, 457) −2° 72 px.
+  P4 (1296, 242) is deferred (DEFERRED_PERCHES): not part of the choreography.
+- Swallow: three moving parts: body with integrated forked tail, left wing, right wing; static facet
+  polygons inside each, no per-crease animation, no origami simulation. Proportions (L = beak→tail):
+  span 1.12 L, wing root 0.21 L, swept tips at 0.52 L, tail fork from 0.58 L. Set wing
+  transform-origin at the shoulder explicitly.
+- Paper colours (matte): dusty rose, butter yellow, sage green, powder blue, lavender, warm ivory.
+  Mid tones alone contrast poorly with the bright sky (1.0–1.9:1): every bird needs lit + shadow
+  facets, a thin warm-grey edge and a soft shadow. Avoid dusty rose on blossom-heavy perches.
+- Target: premium cinematic 2.5D motion design, not photorealism.
 
 ## Stage 0 scope: infrastructure only
 - Vite + React + TypeScript scaffolded in this folder with npm; preserve CLAUDE.md and any
